@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="menuBox" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="login.front.end.view.MenuController">
+   <children>
+      <MenuBar fx:id="menuBar" prefHeight="20.0" prefWidth="1366.0">
+         <menus>
+            <Menu fx:id="navigateMenu" mnemonicParsing="false" text="Navegar">
+               <items>
+                  <Menu fx:id="goToMenu" mnemonicParsing="false" text="Ir a...">
+                     <items>
+                        <MenuItem fx:id="productsMenuItem" mnemonicParsing="false" onAction="#handleGoToProducts" text="Productos" />
+                        <MenuItem fx:id="ordersMenuItem" mnemonicParsing="false" onAction="#handleGoToOrders" text="Pedidos" />
+                        <MenuItem fx:id="mainMenuItem" mnemonicParsing="false" onAction="#handleGoToMain" text="Menú principal" />
+                     </items>
+                  </Menu>
+                  <SeparatorMenuItem mnemonicParsing="false" />
+                  <MenuItem fx:id="logoutMenuItem" mnemonicParsing="false" onAction="#handleLogout" text="Cerrar sesión" />
+                  <MenuItem fx:id="exitMenuItem" mnemonicParsing="false" onAction="#handleExit" text="Salir" />
+               </items>
+            </Menu>
+            <Menu fx:id="actionsMenu" mnemonicParsing="false" text="Acciones">
+               <items>
+                  <MenuItem fx:id="createMenuItem" mnemonicParsing="false" onAction="#handleCreate" text="Crear" />
+                  <MenuItem fx:id="modifyMenuItem" mnemonicParsing="false" onAction="#handleModify" text="Modificar" />
+                  <MenuItem fx:id="refreshMenuItem" mnemonicParsing="false" onAction="#handleRefresh" text="Actualizar" />
+                  <MenuItem fx:id="deleteMenuItem" mnemonicParsing="false" onAction="#handleDelete" text="Borrar" />
+               </items>
+            </Menu>
+            <Menu fx:id="exportMenu" mnemonicParsing="false" text="Exportar">
+               <items>
+                  <MenuItem fx:id="pdfReportMenuItem" mnemonicParsing="false" onAction="#handleExportPdf" text="Informe en PDF" />
+               </items>
+            </Menu>
+            <Menu fx:id="helpMenu" mnemonicParsing="false" text="Ayuda">
+               <items>
+                  <MenuItem fx:id="helpMenuItem" mnemonicParsing="false" onAction="#handleHelp" text="Ayuda" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </children>
+</VBox>

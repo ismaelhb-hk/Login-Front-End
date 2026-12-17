@@ -4,7 +4,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import login.front.end.view.MenuController;
+import login.front.end.view.ProductController;
+
 
 public class Application extends javafx.application.Application {
 
@@ -12,12 +13,12 @@ public class Application extends javafx.application.Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("view/Menu.fxml")
+            getClass().getResource("view/Product.fxml")
         );
 
         Parent root = loader.load();
 
-        MenuController controller = loader.getController();
+        ProductController controller = loader.getController();
 
         Scene scene = new Scene(root);
 

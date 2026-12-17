@@ -8,7 +8,7 @@ package login.front.end.view;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import login.front.end.client.UserRESTClient;
+import login.front.end.client.UserClient;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -117,7 +117,7 @@ public class ChangePasswordController{
     @FXML
     public void handleChangePassword(ActionEvent e){
         
-        UserRESTClient  client = new UserRESTClient();
+        UserClient  client = new UserClient();
         try {
                     //Check empty fields
                      if (currentPasswordField.getText().isEmpty() || newPasswordField.getText().isEmpty() || confirmPasswordField.getText().isEmpty()) {

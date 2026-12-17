@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.Pane?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="login.front.end.view.StockItemViewController">
+   <children>
+      <fx:include fx:id="menuBar" source="Menu.fxml" />
+      <TableView fx:id="tbStockItems" layoutY="25.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="376.0" prefWidth="600.0">
+        <columns>
+          <TableColumn fx:id="tbcolId" prefWidth="52.666624665260315" text="ID" />
+          <TableColumn fx:id="tbcolSerialNumber" prefWidth="195.33337020874023" text="Serial Number" />
+          <TableColumn fx:id="tbcolEntryDate" prefWidth="158.0" text="Entry Date" />
+          <TableColumn fx:id="tbcolProductID" prefWidth="192.00003051757812" text="Product ID" />
+        </columns>
+      </TableView>
+   </children>
+</Pane>

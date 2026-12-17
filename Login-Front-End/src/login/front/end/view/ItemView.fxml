@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+
+
+<Pane xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" fx:controller="login.front.end.view.ItemViewController">
+   <children>
+      <fx:include source="Menu.fxml"/>
+      <TableView fx:id="tbItems" prefHeight="400.0" prefWidth="600.0">
+        <columns>
+          <TableColumn fx:id="tbcolItemPK" prefWidth="106.00006103515625" text="ItemPK" />
+          <TableColumn fx:id="tbcolName"prefWidth="117.3333740234375" text="Name" />
+            <TableColumn fx:id="tbcolQuantity"prefWidth="112.0" text="Quantity" />
+            <TableColumn fx:id="tbcolCustomerOrder" prefWidth="145.333251953125" text="Customer Order" />
+            <TableColumn fx:id="tbcolProduct" prefWidth="124.666748046875" text="Product" />
+        </columns>
+      </TableView>
+   </children>
+</Pane>

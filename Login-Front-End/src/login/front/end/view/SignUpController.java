@@ -22,7 +22,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import login.front.end.client.UserRESTClient;
+import login.front.end.client.UserClient;
 import login.front.end.model.User;
 
 /**
@@ -298,7 +298,7 @@ public class SignUpController implements Initializable {
      *         the message that must be shown to the user
      */
     public String registrarUsuario(String email) {
-        UserRESTClient client = new UserRESTClient();
+        UserClient client = new UserClient();
         try {
             List<User> usuarios = listaSegura(
                     client.findAll_XML(new GenericType<List<User>>() {}));

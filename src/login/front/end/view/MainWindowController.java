@@ -1,5 +1,7 @@
 package login.front.end.view;
 
+import jakarta.ws.rs.ProcessingException;
+import jakarta.ws.rs.WebApplicationException;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import java.io.IOException;
 import java.util.Objects;
@@ -21,7 +23,7 @@ import javafx.stage.WindowEvent;
 import login.front.end.client.UserClient;
 import login.front.end.model.User;
 
-
+/** Controlador de Windows Home, la ventana principal tras iniciar sesión. */
 public class MainWindowController {
 
     private static final System.Logger LOGGER =
@@ -154,8 +156,13 @@ public class MainWindowController {
 
     @FXML
     private void handleMyOrders() {
-        showMessage(Alert.AlertType.INFORMATION, lblOrdersTitle.getText(),
-                "La vista de órdenes aún no está disponible.");
+        try {
+            OrderController.showOrders(stage, user, administrator);
+        } catch (IOException | ProcessingException | WebApplicationException ex) {
+            LOGGER.log(System.Logger.Level.ERROR, "Error al abrir la tabla de pedidos", ex);
+            showMessage(Alert.AlertType.ERROR, lblOrdersTitle.getText(),
+                    "No se ha podido abrir la tabla de pedidos.");
+        }
     }
 
     @FXML
@@ -228,6 +235,7 @@ public class MainWindowController {
         alert.showAndWait();
     }
 
+    /** Proyección XML del usuario limitada al campo necesario para Home. */
     @XmlRootElement(name = "user")
     public static class UserRole {
         public String role;

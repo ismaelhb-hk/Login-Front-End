@@ -25,7 +25,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
-import login.front.end.client.UserRESTClient;
+import login.front.end.client.UserClient;
 import login.front.end.model.User;
 
 /**
@@ -131,7 +131,7 @@ public class SignInViewController implements Initializable {
      */
     @FXML
     public void handleSignIn(ActionEvent e) {
-        UserRESTClient client = new UserRESTClient();
+        UserClient client = new UserClient();
 
         // If lblError has an active error message or any field is empty, abort submission
         if (!this.lblError.getText().isEmpty() || this.txtEmail.getText().isEmpty() || this.pwdPassword.getText().isEmpty()) {

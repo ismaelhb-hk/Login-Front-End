@@ -96,7 +96,7 @@ public class ProductClient {
         return resource.request(jakarta.ws.rs.core.MediaType.APPLICATION_JSON).get(responseType);
     }
 
-    public void remove(String id) throws ClientErrorException {
+    public void remove(String id) throws WebApplicationException, ProcessingException {
         webTarget.path(java.text.MessageFormat.format("{0}", new Object[]{id})).request()
                 .delete(Product.class);
     }

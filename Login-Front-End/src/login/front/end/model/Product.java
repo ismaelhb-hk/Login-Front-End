@@ -1,8 +1,8 @@
 
 package login.front.end.model;
 
-import jakarta.json.bind.annotation.JsonbTransient;
-import jakarta.xml.bind.annotation.XmlTransient;
+
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -20,6 +20,7 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 
+@XmlRootElement
 public class Product implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -32,7 +33,6 @@ public class Product implements Serializable {
     private SimpleStringProperty brand;
     private SimpleStringProperty description;
     private SimpleBooleanProperty active;
-    private SimpleObjectProperty<List<Item>> itemList;
 
     // Constructor sin parámetros
     public Product() {
@@ -44,14 +44,13 @@ public class Product implements Serializable {
         this.brand = new SimpleStringProperty();
         this.description = new SimpleStringProperty();
         this.active = new SimpleBooleanProperty(false);
-        this.itemList = new SimpleObjectProperty<>();
     }
 
     // Constructor con todos los atributos
     public Product(Long id, String name, BigDecimal price,
                    int stock, String category, String brand,
-                   String description, boolean active,
-                   List<Item> itemList) {
+                   String description, boolean active
+                  ) {
 
         this.id = new SimpleLongProperty(id != null ? id : 0);
         this.name = new SimpleStringProperty(name);
@@ -61,23 +60,6 @@ public class Product implements Serializable {
         this.brand = new SimpleStringProperty(brand);
         this.description = new SimpleStringProperty(description);
         this.active = new SimpleBooleanProperty(active);
-        this.itemList = new SimpleObjectProperty<>(itemList);
-    }
-
-    // Constructores originales
-    public Product(Long id) {
-        this();
-        setId(id);
-    }
-
-    public Product(Long id, String name, BigDecimal price,
-                   int stock, boolean active) {
-        this();
-        setId(id);
-        setName(name);
-        setPrice(price);
-        setStock(stock);
-        setActive(active);
     }
 
     // ID
@@ -182,21 +164,6 @@ public class Product implements Serializable {
 
     public BooleanProperty activeProperty() {
         return active;
-    }
-
-    // ITEM LIST
-    @JsonbTransient
-    @XmlTransient
-    public List<Item> getItemList() {
-        return itemList.get();
-    }
-
-    public void setItemList(List<Item> itemList) {
-        this.itemList.set(itemList);
-    }
-
-    public ObjectProperty<List<Item>> itemListProperty() {
-        return itemList;
     }
 
     @Override

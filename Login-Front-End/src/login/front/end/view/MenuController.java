@@ -44,6 +44,8 @@ public class MenuController {
     @FXML
     public void handleRefresh(ActionEvent e) {
         System.out.println("Actualizar");
+        
+        
     }
 
     @FXML

@@ -1,22 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Pos?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="login.front.end.view.ProductController">
-   <children>
-      <fx:include fx:id="menuBar" source="Menu.fxml" />
-      <TableView fx:id="tbProduct" layoutY="25.0" prefHeight="376.0" prefWidth="600.0" maxHeight="-Infinity" maxWidth="-Infinity">
-        <columns>
-          <TableColumn fx:id="tbcolName" prefWidth="75.0" text="Name" />
-          <TableColumn fx:id="tbcolPrice" prefWidth="75.0" text="Price" />
-          <TableColumn fx:id="tbcolStock" prefWidth="75.0" text="Stock" />
-          <TableColumn fx:id="tbcolCategory" prefWidth="75.0" text="Category" />
-          <TableColumn fx:id="tbcolBrand" prefWidth="75.0" text="Brand" />
-          <TableColumn fx:id="tbcolDescription" prefWidth="75.0" text="Description" />
-          <TableColumn fx:id="tbcolActive" prefWidth="75.0" text="Active" />
-        </columns>
-      </TableView>
-   </children>
-</Pane>
+<VBox alignment="CENTER"
+      prefHeight="400.0"
+      prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="login.front.end.view.ProductController">
+    <children>
+        <fx:include fx:id="menuBar" source="Menu.fxml"/>
+        <TableView fx:id="tbProduct"
+                   maxHeight="Infinity"
+                   maxWidth="Infinity"
+                   VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="tbcolName" prefWidth="75.0" text="Name"/>
+                <TableColumn fx:id="tbcolPrice" prefWidth="75.0" text="Price"/>
+                <TableColumn fx:id="tbcolStock" prefWidth="75.0" text="Stock"/>
+                <TableColumn fx:id="tbcolCategory" prefWidth="75.0" text="Category"/>
+                <TableColumn fx:id="tbcolBrand" prefWidth="75.0" text="Brand"/>
+                <TableColumn fx:id="tbcolDescription" prefWidth="75.0" text="Description"/>
+                <TableColumn fx:id="tbcolActive" prefWidth="75.0" text="Active"/>
+            </columns>
+            <contextMenu>
+                <ContextMenu>
+                    <items>
+                        <MenuItem fx:id="mnCreate" mnemonicParsing="false" text="Create"/>
+                        <MenuItem fx:id="mnDelete" mnemonicParsing="false" text="Delete"/>
+                    </items>
+                </ContextMenu>
+            </contextMenu>
+        </TableView>
+    </children>
+</VBox>
+
